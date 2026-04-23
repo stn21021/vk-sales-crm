@@ -26,17 +26,12 @@ export function SyncButton() {
       <button
         onClick={handleSync}
         disabled={isPending}
-        className="px-4 py-2 text-sm font-medium rounded-lg transition-all duration-150 disabled:opacity-40 disabled:cursor-not-allowed"
-        style={{
-          background: 'rgba(0,212,224,0.1)',
-          color: '#00d4e0',
-          border: '1px solid rgba(0,212,224,0.28)',
-        }}
+        className="px-4 py-2 bg-blue-600 text-white text-sm font-medium rounded-lg hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
       >
         {isPending ? 'Синхронизация...' : 'Синхронизировать VK'}
       </button>
       {result && (
-        <span className={`text-xs ${result.startsWith('Ошибка') ? 'text-rose-400' : 'text-emerald-400'}`}>
+        <span className={`text-xs ${result.startsWith('Ошибка') ? 'text-red-500' : 'text-emerald-600'}`}>
           {result}
         </span>
       )}

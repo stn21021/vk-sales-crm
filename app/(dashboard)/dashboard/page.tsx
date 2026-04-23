@@ -91,16 +91,17 @@ export default async function DashboardPage() {
   const weekLabel = `${formatShortDate(weekStart)} — ${formatShortDate(weekEnd)}`
 
   const cardStyle = {
-    background: '#0d1526',
-    border: '1px solid rgba(255,255,255,0.07)',
+    background: '#ffffff',
+    boxShadow: '0 1px 3px rgba(0,0,0,0.05), 0 4px 16px rgba(0,0,0,0.04)',
+    border: '1px solid #ece9e3',
   }
 
   return (
     <div className="space-y-6">
       <div className="flex items-start justify-between">
         <div>
-          <h1 className="text-xl font-bold text-white/90">Дашборд</h1>
-          <p className="text-sm text-white/35">Неделя: {weekLabel}</p>
+          <h1 className="text-xl font-bold text-gray-900">Дашборд</h1>
+          <p className="text-sm text-gray-400">Неделя: {weekLabel}</p>
         </div>
         <SyncButton />
       </div>
@@ -116,15 +117,15 @@ export default async function DashboardPage() {
 
       <div className="grid sm:grid-cols-2 gap-4">
         {[
-          { label: 'VK', stats: vkStats, color: '#38bdf8' },
-          { label: 'Telegram', stats: tgStats, color: '#818cf8' },
-        ].map(({ label, stats, color }) => (
+          { label: 'VK', stats: vkStats, color: '#0ea5e9', bg: '#f0f9ff' },
+          { label: 'Telegram', stats: tgStats, color: '#6366f1', bg: '#eef2ff' },
+        ].map(({ label, stats, color, bg }) => (
           <div key={label} className="rounded-xl p-5" style={cardStyle}>
             <div className="flex items-center justify-between mb-4">
-              <p className="text-sm font-semibold text-white/75">{label}</p>
+              <p className="text-sm font-semibold text-gray-700">{label}</p>
               <span
                 className="text-xs font-medium px-2 py-0.5 rounded-full tabular"
-                style={{ background: `${color}18`, color }}
+                style={{ background: bg, color }}
               >
                 {stats.total} диалогов
               </span>
@@ -137,43 +138,43 @@ export default async function DashboardPage() {
                 { label: 'Молчанка', value: stats.no_reply },
                 { label: 'Куплено', value: stats.bought },
               ].map(({ label: l, value }) => (
-                <div key={l} className="rounded-lg p-2" style={{ background: 'rgba(255,255,255,0.04)' }}>
-                  <p className="text-xs text-white/35">{l}</p>
-                  <p className="text-lg font-bold text-white/90 tabular">{value}</p>
+                <div key={l} className="bg-gray-50 rounded-lg p-2">
+                  <p className="text-xs text-gray-400">{l}</p>
+                  <p className="text-lg font-bold text-gray-900 tabular">{value}</p>
                 </div>
               ))}
-              <div className="rounded-lg p-2" style={{ background: 'rgba(52,211,153,0.08)' }}>
-                <p className="text-xs text-white/35">Конв.</p>
-                <p className="text-lg font-bold text-emerald-400 tabular">{stats.conv}%</p>
+              <div className="bg-emerald-50 rounded-lg p-2">
+                <p className="text-xs text-gray-400">Конв.</p>
+                <p className="text-lg font-bold text-emerald-600 tabular">{stats.conv}%</p>
               </div>
             </div>
-            <p className="text-xs text-white/25 text-right">от активных: {stats.convActive}%</p>
+            <p className="text-xs text-gray-400 text-right">от активных: {stats.convActive}%</p>
           </div>
         ))}
       </div>
 
       <div className="grid lg:grid-cols-2 gap-6">
         <div className="rounded-xl p-5" style={cardStyle}>
-          <p className="text-sm font-semibold text-white/70 mb-4">Воронка продаж</p>
+          <p className="text-sm font-semibold text-gray-700 mb-4">Воронка продаж</p>
           <FunnelChart data={funnelData} />
         </div>
 
         <div className="rounded-xl p-5" style={cardStyle}>
           <div className="flex items-center justify-between mb-4">
-            <p className="text-sm font-semibold text-white/70">Последние лиды</p>
-            <Link href="/leads" className="text-xs text-[#00d4e0] hover:text-[#00d4e0]/70 transition-colors">
+            <p className="text-sm font-semibold text-gray-700">Последние лиды</p>
+            <Link href="/leads" className="text-xs text-blue-600 hover:text-blue-800 transition-colors">
               Все лиды →
             </Link>
           </div>
           {recentLeads.length === 0 ? (
-            <p className="text-sm text-white/25 text-center py-8">Нет лидов на этой неделе</p>
+            <p className="text-sm text-gray-400 text-center py-8">Нет лидов на этой неделе</p>
           ) : (
-            <div className="divide-y" style={{ borderColor: 'rgba(255,255,255,0.05)' }}>
+            <div className="divide-y divide-gray-100">
               {recentLeads.map((lead) => (
                 <div key={lead.id} className="flex items-center justify-between py-2.5">
                   <div>
-                    <p className="text-sm font-medium text-white/85">{lead.vk_name}</p>
-                    <p className="text-xs text-white/30">{formatShortDate(lead.first_seen_at)}</p>
+                    <p className="text-sm font-medium text-gray-900">{lead.vk_name}</p>
+                    <p className="text-xs text-gray-400">{formatShortDate(lead.first_seen_at)}</p>
                   </div>
                   <StatusBadge status={computeStatus(lead)} />
                 </div>

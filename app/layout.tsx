@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="ru" className={geologica.variable}>
-      <body className="min-h-screen bg-[#080d1a] font-sans antialiased">{children}</body>
+      <body className="min-h-screen bg-[#f4f3ef] font-sans antialiased">{children}</body>
     </html>
   )
 }
