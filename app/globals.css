@@ -25,21 +25,20 @@
 
 @layer base {
   * { @apply border-border; }
-  body { @apply bg-[#f4f3ef] text-gray-900; }
+  body {
+    background-color: #f0efe9;
+    background-image: radial-gradient(circle, #cbc9c1 1px, transparent 1px);
+    background-size: 22px 22px;
+    color: #111827;
+  }
 }
 
-@keyframes fade-slide-up {
-  from { opacity: 0; transform: translateY(6px); }
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(8px); }
   to   { opacity: 1; transform: translateY(0); }
 }
 
 @layer utilities {
-  .animate-fade-slide-up {
-    animation: fade-slide-up 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
-  }
   .tabular { font-variant-numeric: tabular-nums; }
-  .card-light {
-    @apply bg-white rounded-xl p-5;
-    box-shadow: 0 1px 3px rgba(0,0,0,0.05), 0 4px 16px rgba(0,0,0,0.04);
-  }
+  .animate-fade-up { animation: fade-up 0.4s cubic-bezier(0.16,1,0.3,1) both; }
 }
