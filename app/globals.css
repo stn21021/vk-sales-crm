@@ -1,0 +1,45 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 222 47% 7%;
+    --foreground: 210 40% 96%;
+    --card: 222 47% 9%;
+    --card-foreground: 210 40% 96%;
+    --primary: 185 100% 44%;
+    --primary-foreground: 222 47% 7%;
+    --secondary: 234 89% 74%;
+    --secondary-foreground: 222 47% 7%;
+    --muted: 222 30% 16%;
+    --muted-foreground: 215 20% 55%;
+    --accent: 185 100% 44%;
+    --accent-foreground: 222 47% 7%;
+    --border: 222 30% 14%;
+    --input: 222 30% 14%;
+    --ring: 185 100% 44%;
+    --radius: 0.75rem;
+  }
+}
+
+@layer base {
+  * { @apply border-border; }
+  body { @apply bg-[#080d1a] text-white/90; }
+}
+
+@keyframes fade-slide-up {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes bar-grow {
+  from { width: 0%; }
+}
+
+@layer utilities {
+  .animate-fade-slide-up {
+    animation: fade-slide-up 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  .tabular { font-variant-numeric: tabular-nums; }
+}
