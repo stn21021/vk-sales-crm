@@ -106,7 +106,7 @@ export default async function DashboardPage() {
         <SyncButton />
       </div>
 
-      <div className="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-4">
+      <div className="stats-grid grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-4">
         <StatsCard title="Всего" value={total} subtitle="диалогов" accent="slate" delta={prev ? total - prevTotal : undefined} />
         <StatsCard title="Новых" value={newCount} subtitle="без ответа менеджера" accent="blue" delta={prev ? newCount - prev.new : undefined} />
         <StatsCard title="Активных" value={activeCount} subtitle="двусторонний диалог" accent="blue" delta={prev ? activeCount - prev.active : undefined} />
@@ -115,7 +115,7 @@ export default async function DashboardPage() {
         <StatsCard title="Куплено" value={boughtCount} subtitle={`${conversionPct}% от всех · ${conversionEngagedPct}% от диалогов`} accent="green" delta={prev ? boughtCount - prev.bought : undefined} />
       </div>
 
-      <div className="grid sm:grid-cols-2 gap-4">
+      <div className="grid sm:grid-cols-2 gap-4 animate-fade-up" style={{ animationDelay: '240ms' }}>
         {[
           { label: 'VK', stats: vkStats, color: '#0ea5e9', bg: '#f0f9ff' },
           { label: 'Telegram', stats: tgStats, color: '#6366f1', bg: '#eef2ff' },
@@ -153,7 +153,7 @@ export default async function DashboardPage() {
         ))}
       </div>
 
-      <div className="grid lg:grid-cols-2 gap-6">
+      <div className="grid lg:grid-cols-2 gap-6 animate-fade-up" style={{ animationDelay: '300ms' }}>
         <div className="rounded-xl p-5" style={cardStyle}>
           <p className="text-sm font-semibold text-gray-700 mb-4">Воронка продаж</p>
           <FunnelChart data={funnelData} />

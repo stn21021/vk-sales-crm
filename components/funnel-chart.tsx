@@ -34,7 +34,11 @@ export function FunnelChart({ data }: FunnelChartProps) {
           : ''
 
         return (
-          <div key={item.name} className="w-full flex flex-col items-center">
+          <div
+            key={item.name}
+            className="w-full flex flex-col items-center animate-fade-up"
+            style={{ animationDelay: `${i * 80}ms` }}
+          >
             {conv !== null && (
               <div className="flex items-center gap-2 py-1.5 w-full justify-center">
                 <div className="h-px flex-1 max-w-[80px]" style={{ background: 'oklch(88% 0.005 250)' }} />

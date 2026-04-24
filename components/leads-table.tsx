@@ -60,7 +60,7 @@ export function LeadsTable({ leads, isRop }: LeadsTableProps) {
                 : lead.last_manager_msg_at)
               : (lead.last_client_msg_at ?? lead.last_manager_msg_at)
             return (
-              <tr key={lead.id} className="hover:bg-gray-50">
+              <tr key={lead.id} className="hover:bg-gray-50 transition-colors duration-100">
                 <td className="px-4 py-3">
                   <span className="font-medium text-gray-900">{lead.vk_name}</span>
                   <SourceBadge source={lead.source ?? 'vk'} />

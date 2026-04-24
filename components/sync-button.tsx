@@ -26,7 +26,7 @@ export function SyncButton() {
       <button
         onClick={handleSync}
         disabled={isPending}
-        className="px-4 py-2 bg-blue-600 text-white text-sm font-medium rounded-lg hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+        className="btn-press px-4 py-2 bg-blue-600 text-white text-sm font-medium rounded-lg hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed"
       >
         {isPending ? 'Синхронизация...' : 'Синхронизировать VK'}
       </button>
