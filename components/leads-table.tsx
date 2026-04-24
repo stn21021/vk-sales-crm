@@ -1,7 +1,7 @@
 'use client'
 
 import { useTransition } from 'react'
-import { ExternalLink } from 'lucide-react'
+import { ExternalLink, Users } from 'lucide-react'
 
 function SourceBadge({ source }: { source: 'vk' | 'telegram' }) {
   if (source === 'telegram') {
@@ -30,8 +30,10 @@ export function LeadsTable({ leads, isRop }: LeadsTableProps) {
 
   if (leads.length === 0) {
     return (
-      <div className="text-center py-16 text-gray-400 text-sm">
-        Лиды не найдены
+      <div className="flex flex-col items-center justify-center py-16 gap-3">
+        <Users className="w-10 h-10" style={{ color: 'oklch(88% 0.008 250)' }} />
+        <p className="text-sm font-medium text-gray-500">Лиды не найдены</p>
+        <p className="text-xs text-gray-400">Попробуйте изменить фильтры или дождитесь синхронизации</p>
       </div>
     )
   }

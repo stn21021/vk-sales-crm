@@ -1,11 +1,11 @@
 import { cn } from '@/lib/utils'
 
 const ACCENT = {
-  blue:   { line: '#3b82f6', num: '#1d4ed8' },
-  green:  { line: '#10b981', num: '#065f46' },
-  red:    { line: '#ef4444', num: '#991b1b' },
-  orange: { line: '#f59e0b', num: '#92400e' },
-  slate:  { line: '#94a3b8', num: '#334155' },
+  blue:   { bg: 'oklch(97% 0.015 262)', dot: 'oklch(54% 0.19 262)', num: 'oklch(36% 0.16 262)' },
+  green:  { bg: 'oklch(97% 0.015 155)', dot: 'oklch(52% 0.16 155)', num: 'oklch(32% 0.12 155)' },
+  red:    { bg: 'oklch(97% 0.015 25)',  dot: 'oklch(55% 0.19 25)',  num: 'oklch(40% 0.14 25)'  },
+  orange: { bg: 'oklch(97% 0.012 65)',  dot: 'oklch(56% 0.15 65)',  num: 'oklch(40% 0.12 65)'  },
+  slate:  { bg: 'oklch(96.5% 0.005 250)', dot: 'oklch(52% 0.01 250)', num: 'oklch(30% 0.008 250)' },
 }
 
 interface StatsCardProps {
@@ -25,26 +25,27 @@ export function StatsCard({ title, value, subtitle, accent = 'blue', delta, inve
 
   return (
     <div
-      className="rounded-xl bg-white p-4 flex flex-col gap-1 relative overflow-hidden"
-      style={{ boxShadow: '0 1px 3px rgba(0,0,0,0.06), 0 8px 24px rgba(0,0,0,0.04)' }}
+      className="rounded-xl p-4 flex flex-col gap-2 min-w-0"
+      style={{ background: c.bg }}
     >
-      <div
-        className="absolute bottom-0 left-0 right-0 h-[3px]"
-        style={{ background: c.line }}
-      />
-      <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-gray-400">
-        {title}
-      </p>
-      <p className="tabular leading-none font-extrabold" style={{ fontSize: '2.4rem', color: c.num }}>
-        {value}
-      </p>
-      {showDelta && (
-        <p className={cn('text-xs font-bold tabular', isGood ? 'text-emerald-600' : 'text-red-500')}>
-          {isPositive ? `↑ +${delta}` : `↓ ${delta}`}
+      <div className="flex items-center gap-1.5">
+        <span className="w-1.5 h-1.5 rounded-full shrink-0" style={{ background: c.dot }} />
+        <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-gray-500">{title}</p>
+      </div>
+      <div className="flex items-baseline gap-2">
+        <p className="tabular leading-none font-bold" style={{ fontSize: '2rem', color: c.num }}>
+          {value}
         </p>
-      )}
+        {showDelta && (
+          <span className={cn('text-xs font-semibold tabular', isGood ? 'text-emerald-600' : 'text-red-500')}>
+            {isPositive ? `+${delta}` : `${delta}`}
+          </span>
+        )}
+      </div>
       {subtitle && (
-        <p className="text-[10px] text-gray-400 leading-tight mt-0.5">{subtitle}</p>
+        <p className="text-[10px] leading-tight min-w-0 w-full" style={{ color: 'oklch(52% 0.008 250)' }}>
+          {subtitle}
+        </p>
       )}
     </div>
   )

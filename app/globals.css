@@ -26,10 +26,8 @@
 @layer base {
   * { @apply border-border; }
   body {
-    background-color: #f0efe9;
-    background-image: radial-gradient(circle, #cbc9c1 1px, transparent 1px);
-    background-size: 22px 22px;
-    color: #111827;
+    background-color: oklch(96.5% 0.008 85);
+    color: oklch(13% 0.012 255);
   }
 }
 

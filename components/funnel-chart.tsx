@@ -5,12 +5,11 @@ interface FunnelChartProps {
 }
 
 const STAGES = [
-  { color: '#3b82f6', bg: '#dbeafe', label: '#1d4ed8' },
-  { color: '#8b5cf6', bg: '#ede9fe', label: '#5b21b6' },
-  { color: '#10b981', bg: '#d1fae5', label: '#065f46' },
+  { bg: 'oklch(95% 0.03 262)',   num: 'oklch(36% 0.17 262)',   label: 'oklch(44% 0.09 262)'   },
+  { bg: 'oklch(94.5% 0.025 300)', num: 'oklch(36% 0.14 300)', label: 'oklch(44% 0.08 300)'   },
+  { bg: 'oklch(95% 0.03 155)',   num: 'oklch(33% 0.12 155)',   label: 'oklch(42% 0.08 155)'   },
 ]
 
-// Each stage is a centered bar, getting narrower — simulates funnel shape
 const WIDTHS = ['100%', '78%', '56%']
 
 export function FunnelChart({ data }: FunnelChartProps) {
@@ -31,30 +30,27 @@ export function FunnelChart({ data }: FunnelChartProps) {
             ? Math.round((item.value / data[i - 1].value) * 100)
             : null
         const convColor = conv !== null
-          ? conv >= 50 ? '#059669' : conv >= 25 ? '#d97706' : '#dc2626'
+          ? conv >= 50 ? 'oklch(45% 0.14 155)' : conv >= 25 ? 'oklch(50% 0.13 65)' : 'oklch(50% 0.18 25)'
           : ''
 
         return (
           <div key={item.name} className="w-full flex flex-col items-center">
             {conv !== null && (
               <div className="flex items-center gap-2 py-1.5 w-full justify-center">
-                <div className="h-px flex-1 max-w-[80px] bg-gray-200" />
-                <span className="text-xs font-bold tabular" style={{ color: convColor }}>
-                  ↓ {conv}%
+                <div className="h-px flex-1 max-w-[80px]" style={{ background: 'oklch(88% 0.005 250)' }} />
+                <span className="text-xs font-semibold tabular" style={{ color: convColor }}>
+                  {conv}%
                 </span>
-                <div className="h-px flex-1 max-w-[80px] bg-gray-200" />
+                <div className="h-px flex-1 max-w-[80px]" style={{ background: 'oklch(88% 0.005 250)' }} />
               </div>
             )}
             <div style={{ width: WIDTHS[i] }}>
               <div
                 className="rounded-xl px-5 py-3.5 flex items-center justify-between"
-                style={{ background: s.bg, borderLeft: `4px solid ${s.color}` }}
+                style={{ background: s.bg }}
               >
-                <span className="text-sm font-semibold text-gray-500">{item.name}</span>
-                <span
-                  className="tabular font-extrabold"
-                  style={{ fontSize: '1.75rem', color: s.label, lineHeight: 1 }}
-                >
+                <span className="text-sm font-semibold" style={{ color: s.label }}>{item.name}</span>
+                <span className="tabular font-bold" style={{ fontSize: '1.75rem', color: s.num, lineHeight: 1 }}>
                   {item.value}
                 </span>
               </div>

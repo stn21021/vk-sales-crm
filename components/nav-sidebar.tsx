@@ -54,7 +54,6 @@ export default function NavSidebar({ userName, userRole }: NavSidebarProps) {
                     ? 'bg-blue-50 text-blue-700'
                     : 'text-gray-500 hover:bg-gray-50 hover:text-gray-800'
                 )}
-                style={active ? { boxShadow: 'inset 2px 0 0 #3b82f6' } : {}}
               >
                 <Icon className="w-4 h-4 shrink-0" />
                 {label}
