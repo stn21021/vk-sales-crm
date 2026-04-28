@@ -33,7 +33,7 @@ export async function middleware(request: NextRequest) {
 
   const { pathname } = request.nextUrl
 
-  if (pathname.startsWith('/login') || pathname.startsWith('/api/vk-sync') || pathname.startsWith('/api/weekly-reset') || pathname.startsWith('/api/sync-bought') || pathname.startsWith('/api/fix-reports') || pathname.startsWith('/api/telegram-webhook') || pathname.startsWith('/api/telegram-setup')) {
+  if (pathname.startsWith('/login') || pathname.startsWith('/api/vk-sync') || pathname.startsWith('/api/weekly-reset') || pathname.startsWith('/api/sync-bought') || pathname.startsWith('/api/telegram-webhook') || pathname.startsWith('/api/telegram-setup')) {
     return supabaseResponse
   }
 

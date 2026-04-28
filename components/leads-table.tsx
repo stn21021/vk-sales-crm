@@ -30,28 +30,28 @@ export function LeadsTable({ leads, isRop }: LeadsTableProps) {
 
   if (leads.length === 0) {
     return (
-      <div className="flex flex-col items-center justify-center py-16 gap-3">
-        <Users className="w-10 h-10" style={{ color: 'oklch(88% 0.008 250)' }} />
-        <p className="text-sm font-medium text-gray-500">Лиды не найдены</p>
-        <p className="text-xs text-gray-400">Попробуйте изменить фильтры или дождитесь синхронизации</p>
+      <div className="bg-white rounded-xl card-shadow flex flex-col items-center justify-center py-16 gap-3">
+        <Users className="w-10 h-10 text-slate-200" />
+        <p className="text-sm font-medium text-slate-500">Лиды не найдены</p>
+        <p className="text-xs text-slate-400">Попробуйте изменить фильтры или дождитесь синхронизации</p>
       </div>
     )
   }
 
   return (
-    <div className="overflow-x-auto rounded-xl border border-gray-200">
-      <table className="w-full text-sm">
+    <div className="overflow-x-auto rounded-xl card-shadow">
+      <table className="w-full text-sm bg-white">
         <thead>
-          <tr className="bg-gray-50 border-b border-gray-200">
-            <th className="text-left px-4 py-3 font-medium text-gray-600">Лид</th>
-            <th className="text-left px-4 py-3 font-medium text-gray-600 hidden sm:table-cell">Первый контакт</th>
-            <th className="text-left px-4 py-3 font-medium text-gray-600 hidden md:table-cell">Посл. сообщение</th>
-            <th className="text-left px-4 py-3 font-medium text-gray-600">Статус</th>
-            {isRop && <th className="text-left px-4 py-3 font-medium text-gray-600">Куплено</th>}
+          <tr className="bg-slate-50 border-b border-slate-100">
+            <th className="text-left px-4 py-3 font-medium text-slate-500 text-xs uppercase tracking-wide">Лид</th>
+            <th className="text-left px-4 py-3 font-medium text-slate-500 text-xs uppercase tracking-wide hidden sm:table-cell">Первый контакт</th>
+            <th className="text-left px-4 py-3 font-medium text-slate-500 text-xs uppercase tracking-wide hidden md:table-cell">Посл. сообщение</th>
+            <th className="text-left px-4 py-3 font-medium text-slate-500 text-xs uppercase tracking-wide">Статус</th>
+            {isRop && <th className="text-left px-4 py-3 font-medium text-slate-500 text-xs uppercase tracking-wide">Куплено</th>}
             <th className="px-4 py-3" />
           </tr>
         </thead>
-        <tbody className="divide-y divide-gray-100">
+        <tbody className="divide-y divide-slate-100">
           {leads.map((lead) => {
             const status = computeStatus(lead)
             const lastMsg = lead.last_client_msg_at && lead.last_manager_msg_at
@@ -60,15 +60,15 @@ export function LeadsTable({ leads, isRop }: LeadsTableProps) {
                 : lead.last_manager_msg_at)
               : (lead.last_client_msg_at ?? lead.last_manager_msg_at)
             return (
-              <tr key={lead.id} className="hover:bg-gray-50 transition-colors duration-100">
+              <tr key={lead.id} className="hover:bg-slate-50 transition-colors duration-100">
                 <td className="px-4 py-3">
-                  <span className="font-medium text-gray-900">{lead.vk_name}</span>
+                  <span className="font-medium text-slate-900">{lead.vk_name}</span>
                   <SourceBadge source={lead.source ?? 'vk'} />
                 </td>
-                <td className="px-4 py-3 text-gray-500 hidden sm:table-cell">
+                <td className="px-4 py-3 text-slate-400 hidden sm:table-cell tabular">
                   {formatShortDate(lead.first_seen_at)}
                 </td>
-                <td className="px-4 py-3 text-gray-500 hidden md:table-cell">
+                <td className="px-4 py-3 text-slate-400 hidden md:table-cell tabular">
                   {formatShortDate(lastMsg)}
                 </td>
                 <td className="px-4 py-3">
@@ -78,10 +78,10 @@ export function LeadsTable({ leads, isRop }: LeadsTableProps) {
                   <td className="px-4 py-3">
                     <button
                       onClick={() => handleBoughtToggle(lead)}
-                      className={`px-3 py-1 text-xs rounded-lg font-medium transition-colors ${
+                      className={`btn-press px-3 py-1 text-xs rounded font-medium transition-colors ${
                         lead.is_bought
-                          ? 'bg-green-600 text-white hover:bg-green-700'
-                          : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
+                          ? 'bg-emerald-600 text-white hover:bg-emerald-700'
+                          : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
                       }`}
                     >
                       {lead.is_bought ? 'Куплено ✓' : 'Отметить'}
@@ -95,7 +95,7 @@ export function LeadsTable({ leads, isRop }: LeadsTableProps) {
                       : `https://${lead.vk_link}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-blue-500 hover:text-blue-700"
+                    className="text-slate-300 hover:text-blue-500 transition-colors"
                     title={lead.source === 'telegram' ? 'Открыть в Telegram' : 'Открыть в VK'}
                   >
                     <ExternalLink className="w-4 h-4" />

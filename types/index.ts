@@ -70,13 +70,3 @@ export interface ManagerBreakdown {
   overdue: number
 }
 
-export interface DashboardStats {
-  total: number
-  newCount: number
-  activeCount: number
-  ignoreCount: number
-  noReplyCount: number
-  boughtCount: number
-  funnelData: { name: string; value: number }[]
-  recentLeads: Lead[]
-}

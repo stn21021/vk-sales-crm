@@ -71,22 +71,22 @@ export default async function LeadsPage({
     <div className="space-y-5">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-xl font-bold text-gray-900">Лиды</h1>
-          <p className="text-sm text-gray-500">{total} диалогов</p>
+          <h1 className="text-2xl font-bold text-slate-900 tracking-tight">Лиды</h1>
+          <p className="text-sm text-slate-400 mt-0.5">{total} диалогов</p>
         </div>
       </div>
 
-      <form className="flex flex-wrap gap-3">
+      <form className="bg-white rounded-xl card-shadow p-3 flex flex-wrap gap-2">
         <input
           name="q"
           defaultValue={params.q}
           placeholder="Поиск по имени..."
-          className="px-3 py-2 border border-gray-300 rounded-lg text-sm w-48"
+          className="px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-sm w-48 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-400 transition-colors"
         />
         <select
           name="status"
           defaultValue={params.status ?? ''}
-          className="px-3 py-2 border border-gray-300 rounded-lg text-sm"
+          className="px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-400 transition-colors"
         >
           {statuses.map((s) => (
             <option key={s.value} value={s.value}>{s.label}</option>
@@ -94,11 +94,11 @@ export default async function LeadsPage({
         </select>
         <button
           type="submit"
-          className="px-4 py-2 bg-blue-600 text-white text-sm rounded-lg hover:bg-blue-700"
+          className="btn-press px-4 py-2 bg-blue-600 text-white text-sm rounded-lg hover:bg-blue-700 transition-colors"
         >
           Применить
         </button>
-        <a href="/leads" className="px-4 py-2 text-gray-600 text-sm rounded-lg hover:bg-gray-100">
+        <a href="/leads" className="px-4 py-2 text-slate-500 text-sm rounded-lg hover:bg-slate-50 transition-colors">
           Сбросить
         </a>
       </form>
@@ -106,13 +106,13 @@ export default async function LeadsPage({
       <LeadsTable leads={paginated} isRop={isRop} />
 
       {totalPages > 1 && (
-        <div className="flex items-center justify-center gap-2">
+        <div className="flex items-center justify-center gap-1.5">
           {Array.from({ length: totalPages }, (_, i) => i + 1).map((p) => (
             <a
               key={p}
               href={`/leads?${new URLSearchParams({ ...params, page: String(p) })}`}
-              className={`px-3 py-1.5 text-sm rounded-lg ${
-                p === page ? 'bg-blue-600 text-white' : 'text-gray-600 hover:bg-gray-100'
+              className={`px-3 py-1.5 text-sm rounded-lg transition-colors ${
+                p === page ? 'bg-blue-600 text-white' : 'text-slate-500 hover:bg-slate-100'
               }`}
             >
               {p}

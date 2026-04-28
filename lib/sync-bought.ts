@@ -1,4 +1,5 @@
 import { createServiceClient } from '@/lib/supabase/server'
+import { getCurrentWeekStart } from '@/lib/utils'
 
 function normalize(s: string): string {
   return s.replace(/\s+/g, ' ').trim().toLowerCase().replace(/ё/g, 'е')
@@ -19,16 +20,6 @@ function parseSheetDate(raw: string): Date | null {
   const match = cleaned.match(/^(\d{2})\.(\d{2})\.(\d{4})$/)
   if (!match) return null
   return new Date(`${match[3]}-${match[2]}-${match[1]}T00:00:00Z`)
-}
-
-function getCurrentWeekStart(): Date {
-  const now = new Date()
-  const day = now.getDay()
-  const offset = [3, 4, 5, 6, 0, 1, 2][day]
-  const thu = new Date(now)
-  thu.setDate(now.getDate() - offset)
-  thu.setHours(0, 0, 0, 0)
-  return thu
 }
 
 export async function runSyncBought(): Promise<{ newlyMarked: number; skipped: boolean }> {
