@@ -11,21 +11,28 @@ function computeSourceStats(leads: Lead[]): SourceStats {
 export async function runWeeklyReset(): Promise<{ ok: boolean; archived: number }> {
   const supabase = createServiceClient()
 
-  const all: Lead[] = []
-  const PAGE = 1000
-  for (let from = 0; ; from += PAGE) {
-    const { data, error } = await supabase.from('leads').select('*').range(from, from + PAGE - 1)
-    if (error) throw new Error(error.message)
-    if (!data || data.length === 0) break
-    all.push(...(data as Lead[]))
-    if (data.length < PAGE) break
-  }
-
   const weekStart = getCurrentWeekStart()
   const prevWeekStart = new Date(weekStart)
   prevWeekStart.setDate(weekStart.getDate() - 7)
   const prevWeekEnd = new Date(weekStart)
   prevWeekEnd.setSeconds(prevWeekEnd.getSeconds() - 1)
+
+  const prevWeekStartStr = prevWeekStart.toISOString().split('T')[0]
+
+  // Only fetch leads from the week being archived
+  const all: Lead[] = []
+  const PAGE = 1000
+  for (let from = 0; ; from += PAGE) {
+    const { data, error } = await supabase
+      .from('leads')
+      .select('*')
+      .eq('week_start', prevWeekStartStr)
+      .range(from, from + PAGE - 1)
+    if (error) throw new Error(error.message)
+    if (!data || data.length === 0) break
+    all.push(...(data as Lead[]))
+    if (data.length < PAGE) break
+  }
 
   const total = all.length
   const bought = all.filter((l) => l.is_bought).length
@@ -45,7 +52,7 @@ export async function runWeeklyReset(): Promise<{ ok: boolean; archived: number 
 
   await supabase.from('weekly_reports').upsert(
     {
-      week_start: prevWeekStart.toISOString().split('T')[0],
+      week_start: prevWeekStartStr,
       week_end: prevWeekEnd.toISOString().split('T')[0],
       total_new_leads: total,
       conversion_pct: conversionPct,
@@ -57,10 +64,11 @@ export async function runWeeklyReset(): Promise<{ ok: boolean; archived: number 
     { onConflict: 'week_start' }
   )
 
+  // Delete only the archived week's leads — current week's leads stay intact
   const { error: deleteError } = await supabase
     .from('leads')
     .delete()
-    .neq('id', '00000000-0000-0000-0000-000000000000')
+    .eq('week_start', prevWeekStartStr)
   if (deleteError) throw new Error(deleteError.message)
 
   return { ok: true, archived: total }
